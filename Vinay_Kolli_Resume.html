@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinay Kolli - Odoo Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #2d3748;
+            background: #f7fafc;
+            line-height: 1.5;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .resume {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 50%, #3182ce 100%);
+            color: #fff;
+            padding: 40px 48px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .header .title {
+            font-size: 15px;
+            font-weight: 400;
+            color: #bee3f8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 13px;
+            color: #e2e8f0;
+        }
+
+        .contact-row a {
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.85;
+        }
+
+        .body-content {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            min-height: 900px;
+        }
+
+        .main {
+            padding: 32px 36px 40px 48px;
+        }
+
+        .sidebar {
+            background: #f8fafc;
+            padding: 32px 28px 40px;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #2b6cb0;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #bee3f8;
+        }
+
+        .sidebar .section-title {
+            color: #1a365d;
+            border-bottom-color: #cbd5e0;
+        }
+
+        .summary {
+            font-size: 13.5px;
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        .experience-block {
+            margin-bottom: 22px;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .company-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a365d;
+        }
+
+        .exp-date {
+            font-size: 12px;
+            color: #718096;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .exp-role {
+            font-size: 13px;
+            font-weight: 500;
+            color: #2b6cb0;
+            margin-bottom: 2px;
+        }
+
+        .exp-location {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-bottom: 8px;
+        }
+
+        .project-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2b6cb0;
+            background: #ebf8ff;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-bottom: 6px;
+            margin-top: 4px;
+        }
+
+        .exp-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exp-list li {
+            font-size: 13px;
+            color: #4a5568;
+            line-height: 1.65;
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 5px;
+        }
+
+        .exp-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 5px;
+            height: 5px;
+            background: #3182ce;
+            border-radius: 50%;
+        }
+
+        .skill-category {
+            margin-bottom: 14px;
+        }
+
+        .skill-category-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1a365d;
+            margin-bottom: 6px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .skill-tag {
+            font-size: 11px;
+            color: #2d3748;
+            background: #edf2f7;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .education-block {
+            margin-bottom: 12px;
+        }
+
+        .edu-degree {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a365d;
+        }
+
+        .edu-school {
+            font-size: 12px;
+            color: #4a5568;
+        }
+
+        .edu-detail {
+            font-size: 11.5px;
+            color: #718096;
+        }
+
+        .cert-item {
+            font-size: 12px;
+            color: #4a5568;
+            margin-bottom: 8px;
+            padding-left: 14px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .cert-item::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #3182ce;
+            font-size: 8px;
+            top: 3px;
+        }
+
+        .lang-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .lang-item {
+            font-size: 12px;
+            color: #4a5568;
+            background: #edf2f7;
+            padding: 3px 12px;
+            border-radius: 12px;
+        }
+
+        .achievement-item {
+            font-size: 12.5px;
+            color: #4a5568;
+            margin-bottom: 8px;
+            padding-left: 16px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .achievement-item::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #2b6cb0;
+            font-weight: bold;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #1a365d;
+        }
+
+        @media print {
+            body { background: #fff; }
+            .resume { box-shadow: none; }
+            .header { -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Vinay Kolli</h1>
+            <div class="title">Odoo ERP Developer</div>
+            <div class="contact-row">
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Bengaluru, Karnataka 560114
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    +91 9980360651
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <a href="mailto:vinaykolli001@gmail.com">vinaykolli001@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    <a href="https://www.linkedin.com/in/vinaykolli">LinkedIn</a>
+                </div>
+                <div class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    <a href="https://github.com/Kollivnk">GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="body-content">
+            <!-- MAIN COLUMN -->
+            <div class="main">
+                <!-- PROFESSIONAL SUMMARY -->
+                <div class="section">
+                    <div class="section-title">Professional Summary</div>
+                    <div class="summary">
+                        Results-driven <span class="highlight">Odoo ERP Developer</span> with hands-on expertise across Odoo v15, v17, and v18. Specialized in architecting custom modules, integrating payment gateways, building e-commerce platforms, and customizing POS systems for diverse business verticals. Proven track record of delivering end-to-end ERP implementations&mdash;including a full-scale e-commerce and operations platform for <span class="highlight">WaterScience</span>, a leading D2C hard water filtration brand. Adept at translating complex business requirements into scalable, maintainable Odoo solutions using Python, JavaScript, QWeb, and XML.
+                    </div>
+                </div>
+
+                <!-- EXPERIENCE -->
+                <div class="section">
+                    <div class="section-title">Professional Experience</div>
+
+                    <div class="experience-block">
+                        <div class="exp-header">
+                            <div class="company-name">Prime Minds Consulting Private Limited</div>
+                            <div class="exp-date">Sep 2024 &ndash; Present</div>
+                        </div>
+                        <div class="exp-role">Odoo Developer</div>
+                        <div class="exp-location">Bengaluru, India</div>
+
+                        <div class="project-label">WaterScience &mdash; D2C E-commerce &amp; ERP Platform</div>
+                        <ul class="exp-list">
+                            <li>Architected and developed the complete <span class="highlight">Odoo-powered e-commerce platform</span> for WaterScience (waterscience.in), enabling online sales of shower filters, tap filters, washing machine filters, water softeners, and replacement cartridges.</li>
+                            <li>Built custom modules spanning <span class="highlight">Sales, Purchase, Inventory, Accounting, CRM, Website, and POS</span>, streamlining end-to-end business operations from order placement to fulfillment.</li>
+                            <li>Engineered <span class="highlight">payment gateway integrations</span> with automated transaction handling, webhook-driven notifications, and reconciliation workflows to ensure seamless and secure checkout experiences.</li>
+                            <li>Customized the <span class="highlight">Point of Sale (POS) system</span> with enhanced UI screens, business-specific logic, and real-time reporting features, improving transaction accuracy and cashier productivity.</li>
+                            <li>Designed and implemented <span class="highlight">multi-page website layouts</span>, dynamic product pages, custom forms, access controls, and SEO-optimized templates using QWeb, SCSS, and JavaScript.</li>
+                            <li>Developed an integrated <span class="highlight">vendor and inventory management system</span> with automated purchase workflows, stock level alerts, and multi-warehouse support for efficient supply chain operations.</li>
+                            <li>Created <span class="highlight">combo/bundle product configurations</span> and dynamic pricing rules to support WaterScience's product bundling strategy (e.g., 3-in-1 filter packs).</li>
+                        </ul>
+
+                        <div class="project-label">Compliance Management System</div>
+                        <ul class="exp-list">
+                            <li>Led the development of a <span class="highlight">compliance management module</span> with tracking, reporting, audit trails, and interactive dashboards to ensure regulatory adherence across departments.</li>
+                            <li>Designed automated <span class="highlight">scheduled actions and notification workflows</span> to alert stakeholders of upcoming compliance deadlines and audit requirements.</li>
+                        </ul>
+
+                        <div class="project-label">AI Chatbot Integration</div>
+                        <ul class="exp-list">
+                            <li>Built <span class="highlight">AI-driven chatbots</span> within Odoo using Python controllers and API integrations, automating customer query resolution and reducing support response times.</li>
+                        </ul>
+
+                        <div class="project-label">ERP Implementations &amp; Consulting</div>
+                        <ul class="exp-list">
+                            <li>Managed <span class="highlight">end-to-end ERP implementations</span> for multiple clients, including data migration (import/export), functional configuration, workflow automation, and user training.</li>
+                            <li>Conducted technical training sessions for junior developers, sharing best practices in Odoo module development, ORM usage, and deployment workflows.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- KEY ACHIEVEMENTS -->
+                <div class="section">
+                    <div class="section-title">Key Achievements</div>
+                    <div class="achievement-item">Optimized existing Odoo workflows, <span class="highlight">reducing processing time by 40%</span> and boosting cross-department productivity through automation and code refactoring.</div>
+                    <div class="achievement-item">Delivered the WaterScience e-commerce platform end-to-end&mdash;from requirements gathering to production deployment&mdash;supporting <span class="highlight">product catalog, online payments, order management, and fulfillment</span>.</div>
+                    <div class="achievement-item">Spearheaded compliance management system development, resulting in <span class="highlight">streamlined tracking, reporting, and audit processes</span> across multiple departments.</div>
+                    <div class="achievement-item">Conducted <span class="highlight">technical training sessions for multiple batches</span> of developers, elevating team capabilities in Odoo development best practices.</div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <!-- SKILLS -->
+                <div class="section">
+                    <div class="section-title">Technical Skills</div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Languages &amp; Frameworks</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">XML</span>
+                            <span class="skill-tag">QWeb</span>
+                            <span class="skill-tag">SCSS/CSS</span>
+                            <span class="skill-tag">HTML5</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Odoo Expertise</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Odoo 15/17/18</span>
+                            <span class="skill-tag">Custom Modules</span>
+                            <span class="skill-tag">ORM &amp; API</span>
+                            <span class="skill-tag">Website/E-commerce</span>
+                            <span class="skill-tag">POS Customization</span>
+                            <span class="skill-tag">Payment Gateways</span>
+                            <span class="skill-tag">QWeb Reports</span>
+                            <span class="skill-tag">Workflow Automation</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Modules</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Sales</span>
+                            <span class="skill-tag">Purchase</span>
+                            <span class="skill-tag">Inventory</span>
+                            <span class="skill-tag">Accounting</span>
+                            <span class="skill-tag">CRM</span>
+                            <span class="skill-tag">Website</span>
+                            <span class="skill-tag">POS</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Tools &amp; Platforms</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">Git/GitHub</span>
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">VS Code</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-category-title">Consulting</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Technical Consulting</span>
+                            <span class="skill-tag">Functional Consulting</span>
+                            <span class="skill-tag">Data Migration</span>
+                            <span class="skill-tag">ERP Implementation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EDUCATION -->
+                <div class="section">
+                    <div class="section-title">Education</div>
+                    <div class="education-block">
+                        <div class="edu-degree">B.Tech in Computer Science &amp; Engineering</div>
+                        <div class="edu-school">PDA College of Engineering</div>
+                        <div class="edu-detail">CGPA: 7.5 | 2024</div>
+                    </div>
+                </div>
+
+                <!-- CERTIFICATIONS -->
+                <div class="section">
+                    <div class="section-title">Certifications</div>
+                    <div class="cert-item">The Complete Odoo 16/17 Technical Course &mdash; Udemy</div>
+                    <div class="cert-item">Hands-on Introduction to Programming with Python &mdash; Udemy</div>
+                </div>
+
+                <!-- LANGUAGES -->
+                <div class="section">
+                    <div class="section-title">Languages</div>
+                    <div class="lang-list">
+                        <span class="lang-item">English</span>
+                        <span class="lang-item">Kannada</span>
+                        <span class="lang-item">Hindi</span>
+                    </div>
+                </div>
+
+                <!-- INTERESTS -->
+                <div class="section">
+                    <div class="section-title">Interests</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Photography</span>
+                        <span class="skill-tag">Crafting</span>
+                        <span class="skill-tag">Gaming</span>
+                        <span class="skill-tag">Trekking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
